@@ -34,7 +34,7 @@ export class TransactionalAdapterMongoDB implements TransactionalAdapter<
 > {
     connectionToken: any;
 
-    defaultTxOptions?: Partial<TransactionOptions>;
+    defaultTxOptions?: Partial<TransactionOptions> | undefined;
 
     constructor(options: MongoDBTransactionalAdapterOptions) {
         this.connectionToken = options.mongoClientToken;

@@ -21,7 +21,7 @@ export class TransactionalAdapterKnex implements TransactionalAdapter<
 > {
     connectionToken: any;
 
-    defaultTxOptions?: Partial<Knex.TransactionConfig>;
+    defaultTxOptions?: Partial<Knex.TransactionConfig> | undefined;
 
     constructor(options: KnexTransactionalAdapterOptions) {
         this.connectionToken = options.knexInstanceToken;

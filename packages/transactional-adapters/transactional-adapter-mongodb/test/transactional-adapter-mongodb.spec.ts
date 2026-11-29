@@ -6,7 +6,7 @@ import {
 } from '@nestjs-cls/transactional';
 import { Inject, Injectable, Module } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoClient, ObjectId, WriteConcern } from 'mongodb';
+import { ClientSession, MongoClient, ObjectId, WriteConcern } from 'mongodb';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
 import { ClsModule } from 'nestjs-cls';
 import { TransactionalAdapterMongoDB } from '../src';
@@ -25,7 +25,7 @@ class UserRepository {
         return this.mongo
             .db('default')
             .collection('user')
-            .findOne({ _id: id }, { session: this.txHost.tx });
+            .findOne({ _id: id }, { session: this.txHost.tx as ClientSession });
     }
 
     async createUser(name: string) {
@@ -34,7 +34,7 @@ class UserRepository {
             .collection('user')
             .insertOne(
                 { name: name, email: `${name}@email.com` },
-                { session: this.txHost.tx },
+                { session: this.txHost.tx as ClientSession },
             );
         const createdId = created.insertedId;
         const createdUser = await this.getUserById(createdId);

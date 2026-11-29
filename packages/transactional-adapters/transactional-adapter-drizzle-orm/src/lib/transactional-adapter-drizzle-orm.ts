@@ -55,7 +55,7 @@ export class TransactionalAdapterDrizzleOrm<
 > {
     connectionToken: any;
 
-    defaultTxOptions?: Partial<DrizzleTransactionOptions<TClient>>;
+    defaultTxOptions?: Partial<DrizzleTransactionOptions<TClient>> | undefined;
 
     private readonly transactionMode: 'auto' | 'sync' | 'async';
 

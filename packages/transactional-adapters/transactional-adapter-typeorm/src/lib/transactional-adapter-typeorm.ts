@@ -26,7 +26,7 @@ export class TransactionalAdapterTypeOrm implements TransactionalAdapter<
 > {
     connectionToken: any;
 
-    defaultTxOptions?: Partial<TypeOrmTransactionOptions>;
+    defaultTxOptions?: Partial<TypeOrmTransactionOptions> | undefined;
 
     constructor(options: TypeOrmTransactionalAdapterOptions) {
         this.connectionToken = options.dataSourceToken;

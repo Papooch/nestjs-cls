@@ -42,9 +42,9 @@ export class ClsPluginsModule {
             static forRoot(): DynamicModule {
                 return {
                     module: ClsPluginModule,
-                    imports: plugin.imports,
-                    providers: plugin.providers,
-                    exports: plugin.exports,
+                    imports: plugin.imports ?? [],
+                    providers: plugin.providers ?? [],
+                    exports: plugin.exports ?? [],
                 };
             }
 

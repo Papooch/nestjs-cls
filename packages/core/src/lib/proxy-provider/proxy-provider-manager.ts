@@ -27,7 +27,7 @@ import {
 import { reflectAllClassDependencies } from './proxy-provider.utils.js';
 
 type ProxyOptions = {
-    type?: ClsProxyFactoryReturnType;
+    type?: ClsProxyFactoryReturnType | undefined;
     strict?: boolean;
 };
 

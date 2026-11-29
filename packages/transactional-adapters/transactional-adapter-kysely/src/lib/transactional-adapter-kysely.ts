@@ -31,7 +31,7 @@ export class TransactionalAdapterKysely<
 > {
     connectionToken: any;
 
-    defaultTxOptions?: Partial<KyselyTransactionOptions>;
+    defaultTxOptions?: Partial<KyselyTransactionOptions> | undefined;
 
     constructor(options: KyselyTransactionalAdapterOptions) {
         this.connectionToken = options.kyselyInstanceToken;

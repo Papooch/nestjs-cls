@@ -50,7 +50,7 @@ export abstract class ClsPluginBase implements ClsPlugin {
     }) {
         this.providers.push({
             provide: this.hooksProviderToken,
-            inject: opts.inject,
+            inject: opts.inject ?? [],
             useFactory: opts.useFactory,
         });
         this.exports.push(this.hooksProviderToken);

@@ -23,7 +23,7 @@ export class TransactionalAdapterMongoose implements TransactionalAdapter<
 > {
     connectionToken: any;
 
-    defaultTxOptions?: Partial<MongooseTransactionOptions>;
+    defaultTxOptions?: Partial<MongooseTransactionOptions> | undefined;
 
     constructor(options: MongoDBTransactionalAdapterOptions) {
         this.connectionToken = options.mongooseConnectionToken;

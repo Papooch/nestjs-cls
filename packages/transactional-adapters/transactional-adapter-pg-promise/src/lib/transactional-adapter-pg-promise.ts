@@ -25,7 +25,7 @@ export class TransactionalAdapterPgPromise implements TransactionalAdapter<
 > {
     connectionToken: any;
 
-    defaultTxOptions?: Partial<PgPromiseTxOptions>;
+    defaultTxOptions?: Partial<PgPromiseTxOptions> | undefined;
 
     constructor(options: PgPromiseTransactionalAdapterOptions) {
         this.connectionToken = options.dbInstanceToken;
