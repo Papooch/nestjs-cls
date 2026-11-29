@@ -45,6 +45,6 @@ ClsModule.forRoot({
 
 :::info
 
-The examples assume usage of _Express_ by default. In case of using _Fastify_, the types of request and response objects are `FastifyRequest` and `FastifyReply`, respectively.
+The examples assume usage of _Express_ by default. In case of using _Fastify_, the types of request and response objects are `FastifyRequest` and `FastifyReply`, respectively. In case of using the native _Node_ adapter (`@nestjs/platform-node`), they are `NodeRequest` and `NodeResponse`.
 
 :::

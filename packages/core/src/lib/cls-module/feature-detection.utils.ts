@@ -13,6 +13,7 @@ export enum FastifyVersion {
 export enum HttpAdapterType {
     EXPRESS = 'express',
     FASTIFY = 'fastify',
+    NODE = 'node',
 }
 
 type HttpExpresAdapterResponse = {
@@ -25,13 +26,22 @@ type HttpFastifyAdapterResponse = {
     version: FastifyVersion;
 };
 
+type HttpNodeAdapterResponse = {
+    adapterType: HttpAdapterType.NODE;
+};
+
 type HttpAdapterTypeAndVersion =
-    HttpExpresAdapterResponse | HttpFastifyAdapterResponse;
+    | HttpExpresAdapterResponse
+    | HttpFastifyAdapterResponse
+    | HttpNodeAdapterResponse;
 
 export function detectHttpAdapterTypeAndVersion(
     httpAdapter: HttpServer,
 ): HttpAdapterTypeAndVersion {
     const adapterType = detectHttpAdapterType(httpAdapter);
+    if (adapterType === HttpAdapterType.NODE) {
+        return { adapterType: HttpAdapterType.NODE };
+    }
     if (adapterType === HttpAdapterType.FASTIFY) {
         return {
             adapterType: HttpAdapterType.FASTIFY,
@@ -46,6 +56,9 @@ export function detectHttpAdapterTypeAndVersion(
 }
 
 function detectHttpAdapterType(httpAdapter: any): HttpAdapterType {
+    if (httpAdapter.getType?.() === HttpAdapterType.NODE) {
+        return HttpAdapterType.NODE;
+    }
     if (httpAdapter.constructor.name === 'FastifyAdapter') {
         return HttpAdapterType.FASTIFY;
     }
