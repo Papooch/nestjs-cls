@@ -2,6 +2,15 @@
 
 <!-- MONOWEAVE:BELOW -->
 
+## [4.0.4](https://github.com/Papooch/nestjs-cls/compare/@nestjs-cls/transactional@4.0.3...@nestjs-cls/transactional@4.0.4) "@nestjs-cls/transactional" (2026-11-29)<a name="4.0.4"></a>
+
+### Bug Fixes
+
+* **transactional**: accept explicit undefined in adapter interface optionals ([fe74e7b](https://github.com/Papooch/nestjs-cls/commits/fe74e7b))
+
+
+
+
 ## [4.0.0](https://github.com/Papooch/nestjs-cls/compare/@nestjs-cls/transactional@3.3.1...@nestjs-cls/transactional@4.0.0) "@nestjs-cls/transactional" (2026-09-20)<a name="4.0.0"></a>
 
 ### Breaking Changes
