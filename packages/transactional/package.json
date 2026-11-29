@@ -1,6 +1,6 @@
 {
   "name": "@nestjs-cls/transactional",
-  "version": "4.0.2",
+  "version": "4.0.3",
   "description": "A nestjs-cls plugin for transactional decorators",
   "author": "papooch",
   "license": "MIT",
@@ -59,7 +59,7 @@
   "peerDependencies": {
     "@nestjs/common": ">= 10 < 13",
     "@nestjs/core": ">= 10 < 13",
-    "nestjs-cls": "workspace:^7.0.0",
+    "nestjs-cls": "workspace:^7.1.0",
     "reflect-metadata": "*",
     "rxjs": ">= 7"
   },

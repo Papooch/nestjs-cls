@@ -2,6 +2,15 @@
 
 <!-- MONOWEAVE:BELOW -->
 
+## [7.1.0](https://github.com/Papooch/nestjs-cls/compare/nestjs-cls@7.0.2...nestjs-cls@7.1.0) "nestjs-cls" (2026-11-29)<a name="7.1.0"></a>
+
+### Features
+
+* **core**: support @nestjs/platform-node adapter ([47f8b29](https://github.com/Papooch/nestjs-cls/commits/47f8b29))
+
+
+
+
 ## [7.0.2](https://github.com/Papooch/nestjs-cls/compare/nestjs-cls@7.0.1...nestjs-cls@7.0.2) "nestjs-cls" (2026-10-27)<a name="7.0.2"></a>
 
 ### Bug Fixes

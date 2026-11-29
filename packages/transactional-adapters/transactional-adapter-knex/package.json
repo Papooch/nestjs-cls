@@ -1,6 +1,6 @@
 {
   "name": "@nestjs-cls/transactional-adapter-knex",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "A Knex adapter for @nestjs-cls/transactional",
   "author": "papooch",
   "license": "MIT",
@@ -60,7 +60,7 @@
   "peerDependencies": {
     "@nestjs-cls/transactional": "workspace:^4.0.0",
     "knex": "^3",
-    "nestjs-cls": "workspace:^7.0.0"
+    "nestjs-cls": "workspace:^7.1.0"
   },
   "devDependencies": {
     "@nestjs/cli": "^12.0.3",
