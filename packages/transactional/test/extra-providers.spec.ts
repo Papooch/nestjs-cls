@@ -41,7 +41,7 @@ export class MyCustomTransactionalAdapter implements TransactionalAdapter<
 > {
     connectionToken: any;
     defaultTxOptions?: any;
-    extraProviderTokens?: InjectionToken<any>[];
+    extraProviderTokens?: InjectionToken<any>[] | undefined;
 
     constructor(options: CustomTransactionalAdapterOptions) {
         this.connectionToken = options.txToken;

@@ -49,9 +49,9 @@ export class TransactionalAdapterPrisma<
 > {
     connectionToken: any;
 
-    defaultTxOptions?: Partial<PrismaTransactionOptions<TClient>>;
+    defaultTxOptions?: Partial<PrismaTransactionOptions<TClient>> | undefined;
 
-    sqlFlavor?: SQLFlavor;
+    sqlFlavor?: SQLFlavor | undefined;
 
     constructor(options: PrismaTransactionalAdapterOptions<TClient>) {
         this.connectionToken = options.prismaInjectionToken;

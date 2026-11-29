@@ -28,7 +28,7 @@ export class ClsModule {
                 ClsRootModule.forRoot(options),
                 ...ClsPluginsModule.createPluginModules(options?.plugins),
             ],
-            global: options?.global,
+            global: options?.global ?? false,
         };
     }
 
@@ -44,7 +44,7 @@ export class ClsModule {
                 ClsRootModule.forRootAsync(asyncOptions),
                 ...ClsPluginsModule.createPluginModules(asyncOptions.plugins),
             ],
-            global: asyncOptions?.global,
+            global: asyncOptions?.global ?? false,
         };
     }
 
@@ -83,7 +83,7 @@ export class ClsModule {
             imports: options.imports ?? [],
             providers: [...providers, proxyProvider],
             exports: [proxyProvider.provide],
-            global: options.global,
+            global: options.global ?? false,
         };
     }
 

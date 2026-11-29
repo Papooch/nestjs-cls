@@ -123,7 +123,7 @@ export class ClsRootModule implements NestModule, OnModuleInit {
             providers: [
                 {
                     provide: CLS_MODULE_OPTIONS,
-                    inject: asyncOptions.inject,
+                    inject: asyncOptions.inject ?? [],
                     useFactory: asyncOptions.useFactory,
                 },
                 ...providers,
