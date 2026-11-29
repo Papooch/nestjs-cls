@@ -13,12 +13,14 @@ export interface TransactionalAdapterOptions<TTx, TOptions> {
         fn: (...args: any[]) => Promise<any>,
         setTx: (client?: TTx) => void,
     ) => Promise<any>;
-    wrapWithNestedTransaction?: (
-        options: TOptions,
-        fn: (...args: any[]) => Promise<any>,
-        setTx: (client?: TTx) => void,
-        tx: TTx,
-    ) => Promise<any>;
+    wrapWithNestedTransaction?:
+        | ((
+              options: TOptions,
+              fn: (...args: any[]) => Promise<any>,
+              setTx: (client?: TTx) => void,
+              tx: TTx,
+          ) => Promise<any>)
+        | undefined;
     getFallbackInstance: () => TTx;
 }
 
@@ -61,12 +63,12 @@ export interface TransactionalAdapter<
      *
      * Only used when `connectionToken` is not provided.
      */
-    connection?: TConnection;
+    connection?: TConnection | undefined;
 
     /**
      * Default options for all transactions
      */
-    defaultTxOptions?: Partial<TOptions>;
+    defaultTxOptions?: Partial<TOptions> | undefined;
 
     /**
      * Function that accepts the `connection` based on the `connectionToken`
@@ -87,7 +89,7 @@ export interface TransactionalAdapter<
      * which can be used to perform additional logic within the transactions
 
      */
-    extraProviderTokens?: InjectionToken<any>[];
+    extraProviderTokens?: InjectionToken<any>[] | undefined;
 
     /**
      * Whether this adapter support the {@link TransactionalPluginOptions.enableTransactionProxy} option.
@@ -96,7 +98,7 @@ export interface TransactionalAdapter<
      *
      * When set to `false`, and {@link TransactionalPluginOptions.enableTransactionProxy} is `true`, an error will be thrown.
      */
-    supportsTransactionProxy?: boolean;
+    supportsTransactionProxy?: boolean | undefined;
 }
 
 export interface TransactionalPluginOptions<TConnection, TTx, TOptions> {
