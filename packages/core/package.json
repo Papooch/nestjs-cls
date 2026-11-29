@@ -74,6 +74,7 @@
     "@nestjs/platform-express10": "npm:@nestjs/platform-express@10.4.15",
     "@nestjs/platform-fastify": "^12.6.3",
     "@nestjs/platform-fastify10": "npm:@nestjs/platform-fastify@10.4.15",
+    "@nestjs/platform-node": "^12.6.3",
     "@nestjs/platform-ws": "^12.6.3",
     "@nestjs/schematics": "^12.0.3",
     "@nestjs/testing": "^12.6.3",

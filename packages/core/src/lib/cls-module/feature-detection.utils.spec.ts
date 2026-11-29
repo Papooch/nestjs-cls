@@ -118,4 +118,29 @@ describe('FeatureDetectionUtils', () => {
             });
         });
     });
+
+    describe('When using Node adapter', () => {
+        it('should detect the Node adapter', async () => {
+            const deps = await getNestDeps();
+            const { Module } = deps.common;
+            const { Test } = deps.testing;
+            const { NodeAdapter } = await import('@nestjs/platform-node');
+
+            @Module({})
+            class TestModule {}
+
+            const module = await Test.createTestingModule({
+                imports: [TestModule],
+            }).compile();
+            const app = module.createNestApplication(new NodeAdapter());
+
+            const features = detectHttpAdapterTypeAndVersion(
+                app.getHttpAdapter(),
+            );
+
+            expect(features).toEqual({
+                adapterType: HttpAdapterType.NODE,
+            });
+        });
+    });
 });
