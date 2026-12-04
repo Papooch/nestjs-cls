@@ -172,6 +172,17 @@ describe('Transactional', () => {
         prisma = module.get(PrismaClient);
     });
 
+    afterEach(async () => {
+        await prisma.$disconnect();
+    });
+
+    afterAll(async () => {
+        execSync('docker compose -f test/docker-compose.yml down', {
+            stdio: 'inherit',
+            cwd: process.cwd(),
+        });
+    }, 60_000);
+
     describe('TransactionalAdapterPrisma', () => {
         it('should work without an active transaction', async () => {
             const { r1, r2 } = await callingService.withoutTransaction();
