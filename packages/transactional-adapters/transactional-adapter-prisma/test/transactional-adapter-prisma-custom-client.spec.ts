@@ -119,6 +119,17 @@ describe('Transactional', () => {
         txHost = module.get(TransactionHost);
     });
 
+    afterAll(async () => {
+        await prisma.$disconnect();
+        execSync(
+            'docker compose -f test/docker-compose-custom-client.yml down',
+            {
+                stdio: 'inherit',
+                cwd: process.cwd(),
+            },
+        );
+    }, 60_000);
+
     describe('TransactionalAdapterPrisma - Custom client', () => {
         it('should work with custom prisma client', async () => {
             await txHost.withTransaction(async () => {
